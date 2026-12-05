@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { contactItem, navItems, site } from "@/config/site";
 import { ButtonLink } from "@/components/ui/Button";
+import { Logo } from "@/components/ui/Logo";
 import { Container } from "./Container";
 
 function isActive(pathname: string, href: string) {
@@ -29,7 +29,7 @@ export function Header() {
     <header className="on-dark sticky top-0 z-50 border-b border-white/10 bg-deep-navy/95 text-white backdrop-blur">
       <Container className="flex h-16 items-center justify-between">
         <Link href="/" aria-label={`${site.brand} home`} className="flex items-center rounded">
-          <Image src="/brand/fwxplus-mark-dark.svg" alt={`${site.brand} logo`} width={121} height={32} priority />
+          <Logo tone="on-dark" />
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
