@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">FWXplus architectural hero illustration</title>
+  <desc id="desc">A premium modern glass architecture scene at dusk, with deep navy surroundings, illuminated windows, subtle gold architectural accents and a sweeping gold line.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#06122d"/>
+      <stop offset=".55" stop-color="#0b1b44"/>
+      <stop offset="1" stop-color="#142b55"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#29466f" stop-opacity=".95"/>
+      <stop offset=".42" stop-color="#102747" stop-opacity=".98"/>
+      <stop offset="1" stop-color="#06152f"/>
+    </linearGradient>
+    <linearGradient id="glassLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5d78a" stop-opacity=".88"/>
+      <stop offset="1" stop-color="#c58d35" stop-opacity=".22"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9e6b1d"/>
+      <stop offset=".48" stop-color="#f0c65c"/>
+      <stop offset="1" stop-color="#c28a2e"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#142b4b"/>
+      <stop offset="1" stop-color="#030a19"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="75%" cy="55%" r="60%">
+      <stop offset="0" stop-color="#d4af37" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#d4af37" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="54" height="54" patternUnits="userSpaceOnUse">
+      <path d="M54 0H0V54" fill="none" stroke="#8da5c5" stroke-opacity=".09" stroke-width="1"/>
+    </pattern>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <clipPath id="buildingClip">
+      <path d="M520 420 800 190 1500 190 1500 800 520 800Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Atmosphere -->
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <rect width="1600" height="1000" fill="url(#grid)"/>
+  <rect width="1600" height="1000" fill="url(#glow)"/>
+  <circle cx="1190" cy="285" r="210" fill="#d4af37" opacity=".09" filter="url(#softGlow)"/>
+
+  <!-- Distant skyline -->
+  <g fill="#08162f" opacity=".9">
+    <path d="M0 590 0 470 70 470 70 520 120 520 120 435 178 435 178 550 235 550 235 480 300 480 300 570 365 570 365 500 430 500 430 610Z"/>
+    <path d="M1010 500 1010 410 1060 410 1060 450 1100 450 1100 365 1150 365 1150 485 1205 485 1205 430 1255 430 1255 520Z" opacity=".75"/>
+    <path d="M1320 520 1320 390 1370 390 1370 450 1410 450 1410 350 1470 350 1470 500 1530 500 1530 430 1600 430 1600 570Z" opacity=".6"/>
+  </g>
+  <g stroke="#6c86aa" stroke-opacity=".22" fill="none">
+    <path d="M95 470v-62m-12 62h24m70-35v-75m-12 75h24m147 105v-80m-12 80h24"/>
+    <path d="M1125 365v-58m-10 58h20m300-15v-65m-10 65h20"/>
+  </g>
+
+  <!-- Architectural shadow -->
+  <path d="M390 825 830 650 1550 710 1600 900 650 950Z" fill="#000" opacity=".35" filter="url(#shadow)"/>
+
+  <!-- Main glass building -->
+  <g>
+    <path d="M520 420 800 190 1500 190 1500 800 520 800Z" fill="url(#glass)" stroke="#6f87a8" stroke-opacity=".48" stroke-width="3"/>
+    <path d="M520 420 800 190 800 800 520 800Z" fill="#0b1b35" opacity=".7"/>
+    <path d="M800 190 1500 190 1500 800 800 800Z" fill="url(#glass)"/>
+    <g clip-path="url(#buildingClip)">
+      <!-- Warm interior light bands -->
+      <path d="M790 475H1510V500H790Z" fill="url(#glassLight)" opacity=".7"/>
+      <path d="M790 625H1510V661H790Z" fill="url(#glassLight)" opacity=".55"/>
+      <path d="M790 760H1510V785H790Z" fill="url(#glassLight)" opacity=".34"/>
+      <!-- Glass reflections -->
+      <path d="M900 190 1050 190 790 800 700 800Z" fill="#8cb0d8" opacity=".055"/>
+      <path d="M1260 190 1335 190 1110 800 1035 800Z" fill="#9fc3e8" opacity=".045"/>
+      <path d="M1440 190 1500 190 1500 800 1350 800Z" fill="#8db2d9" opacity=".06"/>
+      <!-- Interior silhouettes -->
+      <g fill="#020b18" opacity=".8">
+        <rect x="870" y="515" width="190" height="7"/>
+        <rect x="900" y="522" width="7" height="95"/><rect x="1035" y="522" width="7" height="95"/>
+        <path d="M1150 620v-52q0-35 30-35t30 35v52Z"/>
+        <rect x="1200" y="548" width="165" height="8"/><rect x="1220" y="556" width="7" height="65"/><rect x="1340" y="556" width="7" height="65"/>
+        <rect x="920" y="690" width="245" height="8"/><rect x="940" y="698" width="8" height="75"/><rect x="1135" y="698" width="8" height="75"/>
+        <path d="M1260 775v-45q0-24 23-24t23 24v45Z"/>
+      </g>
+      <!-- Mullions -->
+      <g stroke="#9bb3cf" stroke-opacity=".42" stroke-width="4">
+        <path d="M800 190V810M930 190V810M1060 190V810M1190 190V810M1320 190V810M1450 190V810"/>
+        <path d="M790 475H1510M790 625H1510M790 760H1510"/>
+      </g>
+      <g stroke="#e3bd61" stroke-opacity=".28" stroke-width="2">
+        <path d="M815 482H1490M815 632H1490"/>
+      </g>
+    </g>
+    <!-- Roofline and structural beams -->
+    <path d="M520 420 800 190H1500" fill="none" stroke="#d8e3f1" stroke-opacity=".65" stroke-width="7"/>
+    <path d="M520 420H1500" fill="none" stroke="#07152e" stroke-width="12"/>
+    <path d="M520 420 520 800M1500 190V800" stroke="#b4c6dc" stroke-opacity=".5" stroke-width="5"/>
+    <path d="M800 190 800 800" stroke="#c5d5e8" stroke-opacity=".52" stroke-width="5"/>
+  </g>
+
+  <!-- Left foreground wing -->
+  <g>
+    <path d="M210 600 520 420 520 800 210 865Z" fill="#07152e" stroke="#7189a8" stroke-opacity=".45" stroke-width="3"/>
+    <path d="M210 600 520 420 520 800 210 865Z" fill="url(#glass)" opacity=".9"/>
+    <g stroke="#91a9c8" stroke-opacity=".42" stroke-width="3">
+      <path d="M290 553V847M390 495V826M490 438V805"/>
+      <path d="M220 660 520 485M220 748 520 574M220 830 520 662"/>
+    </g>
+    <path d="M210 600 520 420" stroke="#e3bd61" stroke-width="5" opacity=".65"/>
+  </g>
+
+  <!-- Ground / reflective plaza -->
+  <path d="M0 865 520 800 1500 800 1600 845V1000H0Z" fill="url(#ground)"/>
+  <path d="M0 865 520 800 1500 800 1600 845" fill="none" stroke="#8fa8c7" stroke-opacity=".35" stroke-width="3"/>
+  <g stroke="#8da5c5" stroke-opacity=".16" fill="none">
+    <path d="M0 915 650 850 1600 890M0 965 650 900 1600 940"/>
+    <path d="M650 850 520 1000M900 835 820 1000M1180 820 1170 1000M1400 812 1510 1000"/>
+  </g>
+  <path d="M760 820 1480 820 1600 855 880 865Z" fill="#d4af37" opacity=".08" filter="url(#softGlow)"/>
+
+  <!-- Architectural gold detail -->
+  <path d="M520 420 800 190H1500" fill="none" stroke="url(#gold)" stroke-width="4" opacity=".9"/>
+  <path d="M210 865 520 800" fill="none" stroke="url(#gold)" stroke-width="3" opacity=".6"/>
+
+  <!-- Signature sweeping gold line: a subtle brand-inspired motion accent, not a logo recreation -->
+  <path d="M85 785C360 700 485 565 690 430S1110 175 1515 125" fill="none" stroke="#d4af37" stroke-opacity=".12" stroke-width="34" filter="url(#softGlow)"/>
+  <path d="M85 785C360 700 485 565 690 430S1110 175 1515 125" fill="none" stroke="url(#gold)" stroke-width="3.5" stroke-linecap="round" opacity=".78"/>
+
+  <!-- Foreground landscaping silhouettes -->
+  <g fill="#030b19">
+    <path d="M40 880q-18-75 12-112 5 40 18 53-5-60 24-96 0 56 12 76 8-43 35-62-13 64 8 115l-12 30Z"/>
+    <path d="M1510 835q-18-70 10-108 4 37 17 49-4-54 25-88 0 51 11 69 8-39 32-57-12 58 8 104l-10 31Z"/>
+  </g>
+  <g stroke="#d4af37" stroke-opacity=".32" stroke-width="2" fill="none">
+    <path d="M75 887v-80m-14 41 14 15 14-25M1565 849v-75m-13 39 13 14 13-24"/>
+  </g>
+
+  <!-- Edge vignette -->
+  <rect width="1600" height="1000" fill="none" stroke="#020817" stroke-opacity=".35" stroke-width="70"/>
+</svg>
