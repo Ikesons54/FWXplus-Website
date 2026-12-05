@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { capabilityLinks, contactItem, legalLinks, navItems, site } from "@/config/site";
 import { publishedVentures } from "@/content/ventures";
+import { Logo } from "@/components/ui/Logo";
 import { Container } from "./Container";
 
 const linkClass = "rounded text-sm text-silver transition-colors hover:text-gold";
@@ -12,7 +12,7 @@ export function Footer() {
     <footer className="on-dark bg-deep-navy text-silver">
       <Container className="grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div>
-          <Image src="/brand/fwxplus-mark-dark.svg" alt={`${site.brand} logo`} width={121} height={32} />
+          <Logo tone="on-dark" />
           <p className="mt-5 max-w-sm text-sm leading-relaxed">{site.description}</p>
           <p className="mt-4 font-heading text-sm font-semibold text-gold">{site.tagline}</p>
         </div>
