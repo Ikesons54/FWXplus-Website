@@ -34,8 +34,8 @@ export default function VenturesPage() {
             </p>
           </SectionHeading>
           <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {publishedVentures.map((v) => (
-              <VentureCard key={v.slug} venture={v} />
+            {publishedVentures.map((v, i) => (
+              <VentureCard key={v.slug} venture={v} index={i} />
             ))}
           </ul>
         </Container>
