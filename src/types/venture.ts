@@ -17,13 +17,22 @@ export type VentureOwnership =
 export interface Venture {
   slug: string;
   name: string;
+  /** One-line summary used on cards. */
   description: string;
   category: string;
   status: VentureStatus;
   ownership: VentureOwnership;
-  audience?: string;
   url?: string;
   imageSrc?: string;
   published: boolean;
   order: number;
+  /** Detail page content. Sections without content are not rendered. */
+  detail: {
+    overview: string;
+    problem?: string;
+    audience?: string;
+    available?: string[];
+    planned?: string[];
+    statusNote: string;
+  };
 }
