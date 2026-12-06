@@ -18,13 +18,11 @@ export function FeaturedVentures() {
           </p>
         </SectionHeading>
         </Reveal>
-        <Reveal delay={100}>
         <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {publishedVentures.map((v) => (
-            <VentureCard key={v.slug} venture={v} />
+          {publishedVentures.map((v, i) => (
+            <VentureCard key={v.slug} venture={v} index={i} />
           ))}
         </ul>
-        </Reveal>
         <div className="mt-10">
           <ButtonLink href="/ventures" variant="secondary-light" arrow>Explore Our Ventures</ButtonLink>
         </div>
