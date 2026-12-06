@@ -26,15 +26,15 @@ export function Hero() {
 
       <Container className="relative flex min-h-[620px] flex-col justify-center py-20 lg:min-h-[700px]">
         <div className="max-w-xl lg:max-w-[46%]">
-          <p className="font-heading text-xs font-semibold tracking-[0.18em] text-gold">FRAMEWORKS X+ | INNOVATION</p>
-          <h1 id="hero-heading" className="mt-5 text-4xl font-bold leading-[1.1] sm:text-5xl lg:text-6xl">
+          <p className="animate-fade-up font-heading text-xs font-semibold tracking-[0.18em] text-gold">FRAMEWORKS X+ | INNOVATION</p>
+          <h1 id="hero-heading" style={{ animationDelay: "120ms" }} className="mt-5 animate-fade-up text-4xl font-bold leading-[1.1] sm:text-5xl lg:text-6xl">
             Complexity into clarity. Ideas into reality.
           </h1>
-          <div className="mt-6 space-y-4 text-base leading-relaxed text-silver sm:text-lg">
+          <div style={{ animationDelay: "240ms" }} className="mt-6 animate-fade-up space-y-4 text-base leading-relaxed text-silver sm:text-lg">
             <p>We analyze challenges, structure intelligent solutions and execute ideas designed to create meaningful impact.</p>
             <p>Through research, digital engineering and strategic thinking, FWXplus works to turn complex problems into practical opportunities.</p>
           </div>
-          <div className="mt-9 flex flex-wrap gap-4">
+          <div style={{ animationDelay: "360ms" }} className="mt-9 flex animate-fade-up flex-wrap gap-4">
             <ButtonLink href="/capabilities" arrow>Explore What We Do</ButtonLink>
             <ButtonLink href="/method" variant="secondary-dark" arrow>Discover Our Method</ButtonLink>
           </div>
@@ -42,10 +42,19 @@ export function Hero() {
       </Container>
 
       <Container className="relative pb-10">
-        <ul className="grid gap-6 rounded-md border border-white/10 bg-deep-navy/70 p-6 sm:grid-cols-2 lg:grid-cols-4">
-          {principles.map(({ Icon, title, text }) => (
-            <li key={title} className="flex gap-4">
-              <Icon className="mt-0.5 h-6 w-6 shrink-0 text-gold" />
+        <ul className="grid gap-2 rounded-md border border-white/10 bg-deep-navy/70 p-3 backdrop-blur-sm sm:grid-cols-2 lg:grid-cols-4">
+          {principles.map(({ Icon, title, text }, i) => (
+            <li
+              key={title}
+              style={{ animationDelay: `${520 + i * 140}ms` }}
+              className="group relative flex animate-fade-up gap-4 overflow-hidden rounded p-3 transition-colors duration-300 hover:bg-white/5"
+            >
+              <span
+                aria-hidden="true"
+                style={{ animationDelay: `${720 + i * 140}ms` }}
+                className="absolute inset-x-3 top-0 h-px origin-left animate-line-grow bg-gradient-to-r from-gold to-transparent"
+              />
+              <Icon className="mt-0.5 h-6 w-6 shrink-0 text-gold transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-110" />
               <div>
                 <p className="font-heading text-sm font-semibold text-white">{title}</p>
                 <p className="mt-1 text-sm leading-relaxed text-silver">{text}</p>
