@@ -1,4 +1,5 @@
 import { Container } from "@/components/layout/Container";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const principles = [
@@ -12,18 +13,20 @@ export function WhyFwxplus() {
   return (
     <section className="bg-light-grey py-20 sm:py-24" aria-labelledby="why-heading">
       <Container>
+        <Reveal>
         <SectionHeading id="why-heading" eyebrow="OUR PERSPECTIVE" title="Better solutions begin with better thinking.">
           <p>Technology alone does not solve every problem. The quality of the thinking, structure and execution behind it matters.</p>
         </SectionHeading>
+        </Reveal>
         <ol className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2">
           {principles.map((p, i) => (
-            <li key={p.title} className="flex gap-5 border-t border-border-grey pt-6">
+            <Reveal as="li" key={p.title} delay={i * 100} className="flex gap-5 border-t border-border-grey pt-6">
               <span className="font-heading text-sm font-semibold text-navy">0{i + 1}</span>
               <div>
                 <h3 className="font-heading text-lg font-semibold text-navy">{p.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-charcoal">{p.text}</p>
               </div>
-            </li>
+            </Reveal>
           ))}
         </ol>
       </Container>
