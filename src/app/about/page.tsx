@@ -20,6 +20,43 @@ const values = [
   { name: "Continuous improvement", text: "Learn from results and improve what is built." },
 ] as const;
 
+const directions = [
+  {
+    title: "Proprietary Innovation & Product Development",
+    text: "We identify opportunities, develop original concepts and build our own products, digital platforms, intelligent systems and technology-driven solutions.",
+  },
+  {
+    title: "Strategic Solutions & Client Services",
+    text: "We work with businesses, organizations and individuals to understand challenges, structure opportunities and develop solutions that support their objectives.",
+  },
+] as const;
+
+const cycle = ["Analyze", "Structure", "Execute", "Observe", "Improve"] as const;
+
+const leaders = [
+  {
+    name: "Isaac Offei Asante",
+    role: "Founder & Chief Executive Officer",
+    photo: "/images/founder-isaac-offei-asante.jpg",
+    bio: [
+      "I’m Isaac Offei Asante, a Ghanaian aspiring software developer and entrepreneur based in the UAE. I’m passionate about technology, web and mobile app development, innovation, and building practical solutions that solve real-world problems.",
+      "With interests spanning logistics, supply chain, and digital entrepreneurship, I believe in continuous learning, creative thinking, and turning ideas into meaningful products. My journey is driven by curiosity, ambition, and a vision to build technology that makes a difference.",
+    ],
+    focus: ["Corporate Vision", "Innovation", "Opportunity Discovery", "Product Direction", "Strategic Development"],
+  },
+  {
+    name: "Emmanuel Obeng Boateng",
+    role: "Co-Founder & Chief Strategy and Operations Officer",
+    photo: "/images/founder-emmanuel-obeng-boateng.jpg",
+    bio: [
+      "Emmanuel Obeng Boateng is a Ghanaian entrepreneur based in the United Arab Emirates, passionate about leveraging technology, innovation and strategic thinking to solve real-world problems and create sustainable business opportunities.",
+      "His professional interests and experience span finance, business, operational management, project execution, systems development and stakeholder relations. His leadership approach is rooted in integrity, strategic execution, continuous improvement and long-term value creation.",
+      "As Co-Founder and Chief Strategy and Operations Officer, Emmanuel contributes to the company’s strategic direction while leading the coordination of business operations, organizational systems, commercial opportunities and execution priorities.",
+    ],
+    focus: ["Corporate Strategy", "Business Operations", "Financial Coordination", "Project Governance", "Business Development", "Stakeholder Relations"],
+  },
+] as const;
+
 const questions = [
   "Why does a problem exist?",
   "What is creating the difficulty?",
@@ -55,6 +92,18 @@ export default function AboutPage() {
               projects. The common foundation is a structured approach to innovation.
             </p>
           </SectionHeading>
+          <ul className="mt-12 grid gap-6 md:grid-cols-2">
+            {directions.map((d) => (
+              <li key={d.title} className="border-t-2 border-gold bg-light-grey p-6 sm:p-8">
+                <h3 className="font-heading text-lg font-semibold text-navy">{d.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-charcoal">{d.text}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 max-w-3xl text-base leading-relaxed text-charcoal">
+            Through these two directions, FWXplus aims to build valuable intellectual property while helping solve meaningful problems
+            beyond our own organization.
+          </p>
         </Container>
       </section>
 
@@ -76,30 +125,64 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="bg-white py-20 sm:py-24" aria-labelledby="founder-heading">
-        <Container className="grid items-center gap-12 lg:grid-cols-[minmax(0,22rem)_1fr]">
-          <div className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-md border-b-4 border-gold bg-light-grey">
-            <Image
-              src="/images/founder-isaac-offei-asante.jpg"
-              alt="Isaac Offei Asante, founder of FWXplus"
-              fill
-              sizes="(min-width: 1024px) 22rem, 90vw"
-              className="object-cover"
-            />
-          </div>
-          <div>
-            <SectionHeading id="founder-heading" eyebrow="FOUNDER" title="Isaac Offei Asante">
-              <p>
-                I’m Isaac Offei Asante, a Ghanaian aspiring software developer and entrepreneur based in the UAE. I’m passionate about
-                technology, web and mobile app development, innovation, and building practical solutions that solve real-world problems.
-              </p>
-              <p>
-                With interests spanning logistics, supply chain, and digital entrepreneurship, I believe in continuous learning, creative
-                thinking, and turning ideas into meaningful products. My journey is driven by curiosity, ambition, and a vision to build
-                technology that makes a difference.
-              </p>
-            </SectionHeading>
-          </div>
+      <section className="bg-light-grey py-20 sm:py-24" aria-labelledby="philosophy-heading">
+        <Container>
+          <SectionHeading id="philosophy-heading" eyebrow="OUR PHILOSOPHY" title="Every idea deserves proper structure.">
+            <p>
+              Before building a solution, we seek to understand the problem, examine the evidence, identify opportunities and establish a
+              clear direction.
+            </p>
+          </SectionHeading>
+          <ol aria-label="Our continuous cycle" className="mt-10 flex flex-wrap items-center gap-3">
+            {cycle.map((step, i) => (
+              <li key={step} className="flex items-center gap-3">
+                <span className="rounded-md bg-navy px-4 py-2.5 font-heading text-sm font-semibold text-white">{step}</span>
+                {i < cycle.length - 1 && (
+                  <span aria-hidden="true" className="font-heading text-gold">→</span>
+                )}
+              </li>
+            ))}
+          </ol>
+          <p className="mt-8 max-w-3xl font-heading text-base font-medium text-navy">
+            Every challenge deserves thoughtful analysis. Every idea deserves proper structure. Every solution deserves purposeful execution.
+          </p>
+        </Container>
+      </section>
+
+      <section className="bg-white py-20 sm:py-24" aria-labelledby="leadership-heading">
+        <Container>
+          <SectionHeading id="leadership-heading" eyebrow="OUR LEADERSHIP" title="Meet our founders.">
+            <p>
+              FWXplus is driven by complementary leadership perspectives: innovation and vision, combined with strategic thinking and
+              operational execution.
+            </p>
+          </SectionHeading>
+          <ul className="mt-12 grid gap-10 lg:grid-cols-2">
+            {leaders.map((l) => (
+              <li key={l.name} className="flex flex-col overflow-hidden rounded-md border border-border-grey">
+                <div className="relative aspect-[4/3] w-full bg-light-grey">
+                  <Image src={l.photo} alt={`${l.name}, ${l.role} of FWXplus`} fill sizes="(min-width: 1024px) 36rem, 90vw" className="object-cover object-top" />
+                </div>
+                <div className="flex flex-1 flex-col border-t-4 border-gold p-6 sm:p-8">
+                  <h3 className="font-heading text-2xl font-semibold text-navy">{l.name}</h3>
+                  <p className="mt-1 font-heading text-sm font-semibold text-gold">{l.role}</p>
+                  <div className="mt-5 flex-1 space-y-4 text-sm leading-relaxed text-charcoal">
+                    {l.bio.map((p) => (
+                      <p key={p}>{p}</p>
+                    ))}
+                  </div>
+                  <div className="mt-6 border-t border-border-grey pt-5">
+                    <p className="font-heading text-xs font-semibold tracking-[0.18em] text-slate">FOCUS AREAS</p>
+                    <ul className="mt-3 flex flex-wrap gap-2">
+                      {l.focus.map((f) => (
+                        <li key={f} className="rounded-full border border-navy/20 px-3 py-1 text-xs font-medium text-navy">{f}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 
@@ -145,6 +228,17 @@ export default function AboutPage() {
               execution.
             </p>
             <p>Our direction is guided by long-term value rather than short-term attention.</p>
+          </SectionHeading>
+        </Container>
+      </section>
+
+      <section className="on-dark bg-navy py-20 text-white sm:py-24" aria-labelledby="matters-heading">
+        <Container>
+          <SectionHeading id="matters-heading" dark eyebrow="BUILDING WHAT MATTERS" title="Ideas into systems. Systems into solutions. Solutions into lasting value.">
+            <p>
+              At FWXplus, we recognize that meaningful progress requires more than ambition. It requires clear thinking, disciplined
+              execution, collaboration and a willingness to continuously improve.
+            </p>
           </SectionHeading>
         </Container>
       </section>
