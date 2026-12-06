@@ -15,6 +15,9 @@ export function Footer() {
           <Logo tone="on-dark" />
           <p className="mt-5 max-w-sm text-sm leading-relaxed">{site.description}</p>
           <p className="mt-4 font-heading text-sm font-semibold text-gold">{site.tagline}</p>
+          <a href={`mailto:${site.email}`} className={`mt-4 inline-block ${linkClass}`}>
+            {site.email}
+          </a>
         </div>
 
         <nav aria-label="Footer navigation">
