@@ -6,6 +6,7 @@ export const site = {
   description:
     "FWXplus is an innovation company focused on research, digital engineering, intelligent systems and the development of practical solutions.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  email: "fwxplus@gmail.com",
 } as const;
 
 export const navItems = [
