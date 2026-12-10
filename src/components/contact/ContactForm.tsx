@@ -27,7 +27,7 @@ function Field({
     <div>
       <label htmlFor={id} className="font-heading text-sm font-semibold text-navy">
         {label}
-        {required ? <span className="text-gold"> *</span> : <span className="font-normal text-slate"> (optional)</span>}
+        {required ? <span className="text-gold-deep"> *</span> : <span className="font-normal text-slate"> (optional)</span>}
       </label>
       {children}
       {error && (

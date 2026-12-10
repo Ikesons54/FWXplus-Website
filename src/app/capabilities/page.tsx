@@ -7,6 +7,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 export const metadata: Metadata = {
   title: "Capabilities",
   description: "Innovation and research, digital engineering, AI and intelligent systems, and strategic solutions at FWXplus.",
+  alternates: { canonical: "/capabilities" },
 };
 
 const capabilities = [
@@ -120,7 +121,7 @@ export default function CapabilitiesPage() {
         >
           <Container className="grid gap-12 lg:grid-cols-[1.1fr_1fr]">
             <div>
-              <p className="font-heading text-sm font-semibold text-gold">{c.n}</p>
+              <p className="font-heading text-sm font-semibold text-gold-deep">{c.n}</p>
               <h2 id={`${c.id}-heading`} className="mt-3 text-3xl font-bold text-navy sm:text-4xl">{c.title}</h2>
               <div className="mt-5 space-y-4 text-base leading-relaxed text-charcoal sm:text-lg">
                 {c.intro.map((p) => (

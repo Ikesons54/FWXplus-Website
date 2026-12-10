@@ -19,7 +19,7 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const venture = getVenture((await params).slug);
   if (!venture) return {};
-  return { title: venture.name, description: venture.description };
+  return { title: venture.name, description: venture.description, alternates: { canonical: `/ventures/${venture.slug}` } };
 }
 
 function Block({ title, children }: { title: string; children: ReactNode }) {

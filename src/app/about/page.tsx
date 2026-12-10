@@ -3,11 +3,13 @@ import Image from "next/image";
 import { Container } from "@/components/layout/Container";
 import { CtaBand } from "@/components/sections/shared/CtaBand";
 import { PageHero } from "@/components/sections/shared/PageHero";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export const metadata: Metadata = {
   title: "About",
   description: "The identity, purpose, thinking and direction of Frameworks x+ (FWXplus).",
+  alternates: { canonical: "/about" },
 };
 
 const values = [
@@ -33,7 +35,16 @@ const directions = [
 
 const cycle = ["Analyze", "Structure", "Execute", "Observe", "Improve"] as const;
 
-const leaders = [
+interface Leader {
+  name: string;
+  role: string;
+  photo: string;
+  bio: string[];
+  focus: string[];
+  vision?: string;
+}
+
+const leaders: Leader[] = [
   {
     name: "Isaac Offei Asante",
     role: "Founder & Chief Executive Officer",
@@ -55,7 +66,27 @@ const leaders = [
     ],
     focus: ["Corporate Strategy", "Business Operations", "Financial Coordination", "Project Governance", "Business Development", "Stakeholder Relations"],
   },
-] as const;
+  {
+    name: "Samuel Kwadjo Osae",
+    role: "Head of Product Innovation & Digital Solutions",
+    photo: "/images/samuel-kwadjo-osae.jpg",
+    bio: [
+      "Samuel Kwadjo Osae is a multidisciplinary professional working at the intersection of education, logistics operations, digital design and technology.",
+      "At FWXplus, he contributes to product innovation and digital solutions, helping transform business challenges and emerging opportunities into practical product concepts and technology-driven solutions.",
+      "Drawing on his operational experience, educational background and interest in AI-assisted digital development, Samuel focuses on understanding user needs, exploring product opportunities, improving customer experiences and supporting the development of solutions that address real-world problems.",
+      "His responsibilities span product discovery, strategic product development, digital solution exploration, customer experience improvement and operational innovation.",
+    ],
+    focus: [
+      "Product Discovery & Strategy",
+      "Digital Solutions Development",
+      "AI-Assisted Innovation",
+      "Customer Experience",
+      "Operational Improvement",
+      "Product Research & Evaluation",
+    ],
+    vision: "Connecting people, technology and business through innovative solutions.",
+  },
+];
 
 const questions = [
   "Why does a problem exist?",
@@ -151,36 +182,60 @@ export default function AboutPage() {
 
       <section className="bg-white py-20 sm:py-24" aria-labelledby="leadership-heading">
         <Container>
-          <SectionHeading id="leadership-heading" eyebrow="OUR LEADERSHIP" title="Meet our founders.">
+          <SectionHeading id="leadership-heading" eyebrow="OUR LEADERSHIP" title="Meet our leadership team.">
             <p>
               FWXplus is driven by complementary leadership perspectives: innovation and vision, combined with strategic thinking and
               operational execution.
             </p>
           </SectionHeading>
-          <ul className="mt-12 grid gap-10 lg:grid-cols-2">
-            {leaders.map((l) => (
-              <li key={l.name} className="flex flex-col overflow-hidden rounded-md border border-border-grey">
-                <div className="relative h-80 w-full bg-white sm:h-96">
-                  <Image src={l.photo} alt={`${l.name}, ${l.role} of FWXplus`} fill sizes="(min-width: 1024px) 36rem, 90vw" className="object-contain" />
-                </div>
-                <div className="flex flex-1 flex-col border-t-4 border-gold p-6 sm:p-8">
-                  <h3 className="font-heading text-2xl font-semibold text-navy">{l.name}</h3>
-                  <p className="mt-1 font-heading text-sm font-semibold text-gold">{l.role}</p>
-                  <div className="mt-5 flex-1 space-y-4 text-sm leading-relaxed text-charcoal">
-                    {l.bio.map((p) => (
-                      <p key={p}>{p}</p>
-                    ))}
+          <ul className="mt-12 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+            {leaders.map((l, i) => (
+              <Reveal as="li" key={l.name} delay={(i % 3) * 120} className="flex">
+                <div className="group relative flex w-full flex-col overflow-hidden rounded-md border border-border-grey bg-white transition-all duration-500 ease-out hover:-translate-y-1 hover:border-gold hover:shadow-xl hover:shadow-navy/10">
+                  {/* Gold line that traces around the card on hover, matching the venture cards */}
+                  <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-10 h-0.5 origin-left scale-x-0 bg-gold transition-transform duration-500 ease-out group-hover:scale-x-100" />
+                  <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 z-10 w-0.5 origin-top scale-y-0 bg-gold transition-transform delay-100 duration-500 ease-out group-hover:scale-y-100" />
+                  <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-0.5 origin-right scale-x-0 bg-gold transition-transform delay-200 duration-500 ease-out group-hover:scale-x-100" />
+                  <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 z-10 w-0.5 origin-bottom scale-y-0 bg-gold transition-transform delay-300 duration-500 ease-out group-hover:scale-y-100" />
+
+                  <div className="relative h-80 w-full overflow-hidden bg-white">
+                    <Image
+                      src={l.photo}
+                      alt={`${l.name}, ${l.role} at FWXplus`}
+                      fill
+                      sizes="(min-width: 1280px) 24rem, (min-width: 768px) 45vw, 90vw"
+                      className="object-contain transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
                   </div>
-                  <div className="mt-6 border-t border-border-grey pt-5">
-                    <p className="font-heading text-xs font-semibold tracking-[0.18em] text-slate">FOCUS AREAS</p>
-                    <ul className="mt-3 flex flex-wrap gap-2">
-                      {l.focus.map((f) => (
-                        <li key={f} className="rounded-full border border-navy/20 px-3 py-1 text-xs font-medium text-navy">{f}</li>
+                  <div className="relative flex flex-1 flex-col border-t-4 border-gold p-6 sm:p-8">
+                    <h3 className="font-heading text-2xl font-semibold text-navy">{l.name}</h3>
+                    <p className="mt-1 font-heading text-sm font-semibold text-gold-deep">{l.role}</p>
+                    <div className="mt-5 flex-1 space-y-4 text-sm leading-relaxed text-charcoal">
+                      {l.bio.map((p) => (
+                        <p key={p}>{p}</p>
                       ))}
-                    </ul>
+                    </div>
+                    {l.vision && (
+                      <blockquote className="mt-6 border-l-2 border-gold pl-4 font-heading text-sm font-medium italic text-navy">
+                        <span className="sr-only">Professional vision: </span>“{l.vision}”
+                      </blockquote>
+                    )}
+                    <div className="mt-6 border-t border-border-grey pt-5">
+                      <p className="font-heading text-xs font-semibold tracking-[0.18em] text-slate">FOCUS AREAS</p>
+                      <ul className="mt-3 flex flex-wrap gap-2">
+                        {l.focus.map((f) => (
+                          <li
+                            key={f}
+                            className="rounded-full border border-navy/20 px-3 py-1 text-xs font-medium text-navy transition-colors duration-300 group-hover:border-gold/60"
+                          >
+                            {f}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
                 </div>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </Container>
@@ -207,7 +262,7 @@ export default function AboutPage() {
           <ol className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
             {values.map((v, i) => (
               <li key={v.name} className="border-t border-border-grey pt-6">
-                <p className="font-heading text-sm font-semibold text-gold">0{i + 1}</p>
+                <p className="font-heading text-sm font-semibold text-gold-deep">0{i + 1}</p>
                 <h3 className="mt-2 font-heading text-lg font-semibold text-navy">{v.name}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-charcoal">{v.text}</p>
               </li>

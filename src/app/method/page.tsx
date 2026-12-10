@@ -7,6 +7,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 export const metadata: Metadata = {
   title: "Our Method",
   description: "How FWXplus works: Analyze, Structure, Execute, then observe and improve.",
+  alternates: { canonical: "/method" },
 };
 
 const stages = [
@@ -90,7 +91,7 @@ export default function MethodPage() {
         >
           <Container className="grid gap-12 lg:grid-cols-[1.1fr_1fr]">
             <div>
-              <p className="font-heading text-sm font-semibold tracking-[0.18em] text-gold">
+              <p className="font-heading text-sm font-semibold tracking-[0.18em] text-gold-deep">
                 STAGE {s.n} · {s.name.toUpperCase()}
               </p>
               <h2 id={`stage-${s.n}`} className="mt-3 text-3xl font-bold text-navy sm:text-4xl">{s.heading}</h2>
