@@ -26,7 +26,18 @@ export function Hero() {
 
       <Container className="relative flex min-h-[620px] flex-col justify-center py-20 lg:min-h-[700px]">
         <div className="max-w-xl lg:max-w-[46%]">
-          <p className="animate-fade-up font-heading text-xs font-semibold tracking-[0.18em] text-gold">FRAMEWORKS X+ | INNOVATION</p>
+          {/* Animated FWX+ logo: letters wipe in, the gold swoosh and plus pop, then a soft shine passes. Still when motion is reduced. */}
+          <Image
+            src="/brand/fwxplus-mark-animated-dark.svg"
+            alt=""
+            aria-hidden="true"
+            width={1360}
+            height={360}
+            priority
+            unoptimized
+            className="h-auto w-48 sm:w-60"
+          />
+          <p className="mt-6 animate-fade-up font-heading text-xs font-semibold tracking-[0.18em] text-gold">FRAMEWORKS X+ | INNOVATION</p>
           <h1 id="hero-heading" style={{ animationDelay: "120ms" }} className="mt-5 animate-fade-up text-4xl font-bold leading-[1.1] sm:text-5xl lg:text-6xl">
             Complexity into clarity. Ideas into reality.
           </h1>
