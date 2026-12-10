@@ -5,7 +5,10 @@ export const site = {
   tagline: "Analyze. Structure. Execute.",
   description:
     "FWXplus is an innovation company focused on research, digital engineering, intelligent systems and the development of practical solutions.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  // Your custom domain once set (NEXT_PUBLIC_SITE_URL), otherwise Vercel's production address.
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
   email: "fwxplus@gmail.com",
 } as const;
 

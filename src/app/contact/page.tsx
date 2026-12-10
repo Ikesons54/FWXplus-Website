@@ -7,6 +7,7 @@ import { site } from "@/config/site";
 export const metadata: Metadata = {
   title: "Contact",
   description: "Start a conversation with FWXplus about a project, opportunity or challenge.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {

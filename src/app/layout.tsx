@@ -13,11 +13,20 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.brand} | ${site.tagline}`, template: `%s | ${site.brand}` },
   description: site.description,
+  applicationName: site.brand,
+  alternates: { canonical: "/" },
   openGraph: {
     siteName: site.name,
     title: `${site.brand} | ${site.tagline}`,
     description: site.description,
     type: "website",
+    url: "/",
+    locale: "en_GB",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.brand} | ${site.tagline}`,
+    description: site.description,
   },
 };
 

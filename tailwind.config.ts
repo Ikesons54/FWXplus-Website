@@ -8,9 +8,11 @@ const config: Config = {
         navy: "#0B1B44",
         "deep-navy": "#07132F",
         gold: "#D4AF37",
+        // Deeper gold for small text on white/light backgrounds (brand gold is 2.1:1 there, this is 5.3:1).
+        "gold-deep": "#86670F",
         silver: "#E5E7EB",
         charcoal: "#172033",
-        slate: "#64748B",
+        slate: "#566375",
         "light-grey": "#F3F4F6",
         "border-grey": "#D1D5DB",
         ink: "#111827",

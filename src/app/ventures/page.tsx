@@ -9,6 +9,7 @@ import { publishedVentures } from "@/content/ventures";
 export const metadata: Metadata = {
   title: "Ventures",
   description: "Products and initiatives developed by FWXplus, with their current status.",
+  alternates: { canonical: "/ventures" },
 };
 
 export default function VenturesPage() {

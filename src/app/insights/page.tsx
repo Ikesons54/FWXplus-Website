@@ -7,6 +7,7 @@ import { insightCategories, insights } from "@/content/insights";
 export const metadata: Metadata = {
   title: "Insights",
   description: "Thinking from FWXplus on innovation, technology, AI, product development and business strategy.",
+  alternates: { canonical: "/insights" },
 };
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
@@ -44,7 +45,7 @@ export default function InsightsPage() {
             <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {published.map((a) => (
                 <li key={a.slug} className="flex flex-col rounded-md border border-border-grey p-6">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-gold">{a.category}</p>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-gold-deep">{a.category}</p>
                   <h3 className="mt-3 font-heading text-xl font-semibold text-navy">{a.title}</h3>
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-charcoal">{a.summary}</p>
                   <p className="mt-5 text-xs text-slate">
