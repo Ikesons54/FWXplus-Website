@@ -3,12 +3,13 @@ import { Container } from "@/components/layout/Container";
 import { CtaBand } from "@/components/sections/shared/CtaBand";
 import { PageHero } from "@/components/sections/shared/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Capabilities",
   description: "Innovation and research, digital engineering, AI and intelligent systems, and strategic solutions at FWXplus.",
-  alternates: { canonical: "/capabilities" },
-};
+  path: "/capabilities",
+});
 
 const capabilities = [
   {

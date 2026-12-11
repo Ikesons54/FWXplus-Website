@@ -3,12 +3,13 @@ import { Container } from "@/components/layout/Container";
 import { CtaBand } from "@/components/sections/shared/CtaBand";
 import { PageHero } from "@/components/sections/shared/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Our Method",
   description: "How FWXplus works: Analyze, Structure, Execute, then observe and improve.",
-  alternates: { canonical: "/method" },
-};
+  path: "/method",
+});
 
 const stages = [
   {
