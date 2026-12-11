@@ -7,6 +7,7 @@ import { CtaBand } from "@/components/sections/shared/CtaBand";
 import { ExternalIcon } from "@/components/ui/Icons";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { getVenture, publishedVentures } from "@/content/ventures";
+import { pageMetadata } from "@/lib/metadata";
 
 type Params = Promise<{ slug: string }>;
 
@@ -19,7 +20,7 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const venture = getVenture((await params).slug);
   if (!venture) return {};
-  return { title: venture.name, description: venture.description, alternates: { canonical: `/ventures/${venture.slug}` } };
+  return pageMetadata({ title: venture.name, description: venture.description, path: `/ventures/${venture.slug}` });
 }
 
 function Block({ title, children }: { title: string; children: ReactNode }) {

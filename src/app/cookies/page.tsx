@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage, type LegalSection } from "@/components/sections/shared/LegalPage";
 import { site } from "@/config/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Cookie Policy",
   description: "How the Frameworks x+ (FWXplus) website uses cookies and similar technologies.",
-  alternates: { canonical: "/cookies" },
-};
+  path: "/cookies",
+});
 
 const sections: LegalSection[] = [
   {

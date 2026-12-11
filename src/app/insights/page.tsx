@@ -3,12 +3,13 @@ import { Container } from "@/components/layout/Container";
 import { CtaBand } from "@/components/sections/shared/CtaBand";
 import { PageHero } from "@/components/sections/shared/PageHero";
 import { insightCategories, insights } from "@/content/insights";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Insights",
   description: "Thinking from FWXplus on innovation, technology, AI, product development and business strategy.",
-  alternates: { canonical: "/insights" },
-};
+  path: "/insights",
+});
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
 

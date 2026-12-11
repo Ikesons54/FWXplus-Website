@@ -5,12 +5,13 @@ import { PageHero } from "@/components/sections/shared/PageHero";
 import { VentureCard } from "@/components/sections/shared/VentureCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { publishedVentures } from "@/content/ventures";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Ventures",
   description: "Products and initiatives developed by FWXplus, with their current status.",
-  alternates: { canonical: "/ventures" },
-};
+  path: "/ventures",
+});
 
 export default function VenturesPage() {
   return (

@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/config/site";
-import { insights } from "@/content/insights";
 import { publishedVentures } from "@/content/ventures";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -21,10 +20,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...pages.map(({ path, priority }) => ({ url: `${site.url}${path}`, lastModified: now, priority })),
     ...publishedVentures.map((v) => ({ url: `${site.url}/ventures/${v.slug}`, lastModified: now, priority: 0.6 })),
-    ...insights.map((a) => ({
-      url: `${site.url}/insights/${a.slug}`,
-      lastModified: new Date(a.updatedAt ?? a.publishedAt),
-      priority: 0.5,
-    })),
+    // Add Insights article URLs here once src/app/insights/[slug] exists, so the sitemap never lists missing pages.
   ];
 }
