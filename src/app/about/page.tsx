@@ -5,12 +5,13 @@ import { CtaBand } from "@/components/sections/shared/CtaBand";
 import { PageHero } from "@/components/sections/shared/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
   description: "The identity, purpose, thinking and direction of Frameworks x+ (FWXplus).",
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 const values = [
   { name: "Innovation", text: "Challenge conventional thinking and explore better possibilities." },
@@ -50,8 +51,8 @@ const leaders: Leader[] = [
     role: "Founder & Chief Executive Officer",
     photo: "/images/founder-isaac-offei-asante.jpg",
     bio: [
-      "I’m Isaac Offei Asante, a Ghanaian aspiring software developer and entrepreneur based in the UAE. I’m passionate about technology, web and mobile app development, innovation, and building practical solutions that solve real-world problems.",
-      "With interests spanning logistics, supply chain, and digital entrepreneurship, I believe in continuous learning, creative thinking, and turning ideas into meaningful products. My journey is driven by curiosity, ambition, and a vision to build technology that makes a difference.",
+      "Isaac Offei Asante is a Ghanaian software developer and entrepreneur based in the United Arab Emirates, and the founder of Frameworks x+ (FWXplus). Isaac is passionate about technology, web and mobile app development, innovation and building practical solutions to real-world problems.",
+      "With interests spanning logistics, supply chain and digital entrepreneurship, Isaac believes in continuous learning, creative thinking and turning ideas into meaningful products. As Founder and Chief Executive Officer, Isaac sets the company’s vision and product direction, driven by curiosity, ambition and a commitment to building technology that makes a difference.",
     ],
     focus: ["Corporate Vision", "Innovation", "Opportunity Discovery", "Product Direction", "Strategic Development"],
   },
